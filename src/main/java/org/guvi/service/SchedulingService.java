@@ -63,4 +63,8 @@ public class SchedulingService {
         campaign.setStatus(CampaignStatus.SENT);
         campaignRepository.save(campaign);
     }
+
+    public List<CampaignLogModel> getAllLogs() {
+        return campaignLogRepository.findAll();
+    }
 }

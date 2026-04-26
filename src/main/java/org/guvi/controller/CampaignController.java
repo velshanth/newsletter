@@ -3,9 +3,11 @@ package org.guvi.controller;
 import jakarta.validation.Valid;
 import org.guvi.dto.CreateCampaign;
 import org.guvi.dto.ScheduleCampaignRequest;
+import org.guvi.model.CampaignLogModel;
 import org.guvi.model.CampaignModel;
 import org.guvi.model.CampaignStatus;
 import org.guvi.service.CampaignService;
+import org.guvi.service.SchedulingService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -13,14 +15,18 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/campaigns")
 public class CampaignController {
 
     private final CampaignService campaignService;
+    private final SchedulingService schedulingService;
 
-    public CampaignController(CampaignService campaignService) {
+    public CampaignController(CampaignService campaignService, SchedulingService schedulingService) {
         this.campaignService = campaignService;
+        this.schedulingService = schedulingService;
     }
 
     @PostMapping
@@ -61,5 +67,10 @@ public class CampaignController {
                 campaignService.getCampaigns(status, search, pageable);
 
         return ResponseEntity.ok(result);
+    }
+    @GetMapping("/logs")
+    public ResponseEntity<List<CampaignLogModel>> getAllLogs() {
+        List<CampaignLogModel> logs = schedulingService.getAllLogs();
+        return ResponseEntity.ok(logs);
     }
 }
