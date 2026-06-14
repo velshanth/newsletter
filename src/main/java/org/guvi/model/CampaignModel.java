@@ -37,6 +37,8 @@ public class CampaignModel {
     @Indexed
     private Instant scheduledAt;
 
+    public CampaignModel(){
+    }
     public CampaignModel(String id, String name, String subject, String content, String targetMlId, CampaignStatus status) {
         this.id = id;
         this.name = name;

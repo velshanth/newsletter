@@ -12,6 +12,9 @@ public class CreateCampaign {
     @NotBlank(message = "Target mailing list ID is required")
     private String targetMlId;
 
+    public CreateCampaign(){
+
+    }
     public CreateCampaign(String name, String subject, String content, String targetMlId) {
         this.name = name;
         this.subject = subject;

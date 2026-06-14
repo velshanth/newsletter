@@ -4,7 +4,6 @@ WORKDIR /app
 COPY . .
 RUN mvn clean package -DskipTests
 
-# مرحله 2: Run the app
 FROM eclipse-temurin:21-jre-jammy
 
 WORKDIR /app

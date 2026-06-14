@@ -28,6 +28,10 @@ public class UserModel {
     @NotBlank(message = "Password must not be blank")
     private String passwordHash;
 
+    public UserModel(){
+
+    }
+
     public UserModel(String id, String name, String email, Boolean active, String passwordHash) {
         this.id = id;
         this.name = name;

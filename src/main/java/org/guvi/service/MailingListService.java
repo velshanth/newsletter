@@ -47,6 +47,7 @@ public class MailingListService {
         MailingListModel mailingList = new MailingListModel(null, name, ownerId,true);
         MailingListModel created = mailingListRepository.save(mailingList);
         SubscriptionModel ownerSub = new SubscriptionModel(null,owner.getName(), owner.getEmail(), created.getId(),true);
+        subscriptionRepository.save(ownerSub);
         return created;
     }
 

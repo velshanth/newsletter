@@ -31,6 +31,10 @@ public class SubscriptionModel {
 
     private boolean active;
 
+    public SubscriptionModel(){
+
+    }
+
     public SubscriptionModel(String id, String name, String email, String mailingListId, boolean active) {
         this.id = id;
         this.name = name;
